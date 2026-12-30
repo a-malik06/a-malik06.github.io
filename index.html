@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdoul Malick | Projects</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#f4f6f8;color:#17212b;line-height:1.5}
+  header{background:#0f2a43;color:#fff;padding:40px 20px;text-align:center}
+  header h1{margin:0 0 6px}
+  nav a{color:#ffd166;margin:0 10px}
+  main{max-width:900px;margin:auto;padding:20px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  article{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px #0002}
+  article h3{margin-top:0}
+  .tools{font-size:.85rem;color:#52667a}
+  footer{text-align:center;padding:30px 20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Abdoul Malick</h1>
+  <p>Electrical Engineering Technology, University of Toledo</p>
+  <nav><a href="#plc">PLC</a><a href="#programming">Programming</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section id="plc">
+    <h2>PLC Projects</h2>
+    <div class="grid" id="plc-list"></div>
+  </section>
+  <section id="programming">
+    <h2>Programming Projects</h2>
+    <div class="grid" id="programming-list"></div>
+  </section>
+</main>
+<footer id="contact">
+  <!-- Replace the two links below with your own -->
+  <a href="mailto:you@example.com">Email me</a> · <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+</footer>
+<script>
+// EDIT YOUR PROJECTS HERE
+// To add one, copy a whole { ... }, line and change the text between the quotes.
+const plc = [
+  { title: "Traffic Intersection",
+    text: "PLC control of a nine-light intersection, with a selector switch option to skip two intervals at rush hour.",
+    tools: "Siemens TIA Portal" },
+  { title: "Coin Changer",
+    text: "Ladder logic for a $0.35 vending coin changer with pushbutton coin inputs and Accept, Change and Reject lamps.",
+    tools: "Siemens TIA Portal, ladder logic" },
+  { title: "Hot Dog Counter",
+    text: "A counting application, planned with an I/O table, sequence of operation and logic plan.",
+    tools: "Siemens TIA Portal, RSLogix 5000" },
+];
+
+const programming = [
+  { title: "Sumo Robot (in progress)",
+    text: "A robot designed to detect an opponent with ultrasonic sensors and stay in the ring with line sensors.",
+    tools: "Arduino Uno, TB6612FNG, HC-SR04, TCRT5000" },
+  { title: "RGB LED Control",
+    text: "A C program that drives a multicolor LED through three GPIO pins.",
+    tools: "C, Embedded Linux, libgpiod, Raspberry Pi" },
+  { title: "LED Blink",
+    text: "GPIO control of an LED in C, built with a Makefile and checked with Valgrind.",
+    tools: "C, libgpiod, Raspberry Pi" },
+];
+
+// No need to change anything below this line
+function show(id, list) {
+  for (const p of list) {
+    const card = document.createElement("article");
+    for (const [tag, value, cls] of [["h3", p.title], ["p", p.text], ["p", p.tools, "tools"]]) {
+      const el = document.createElement(tag);
+      el.textContent = value;
+      if (cls) el.className = cls;
+      card.append(el);
+    }
+    document.getElementById(id).append(card);
+  }
+}
+show("plc-list", plc);
+show("programming-list", programming);
+</script>
+</body>
+</html>
