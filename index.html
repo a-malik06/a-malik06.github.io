@@ -15,6 +15,7 @@
   article h3{margin-top:0}
   .tools{font-size:.85rem;color:#52667a}
   footer{text-align:center;padding:30px 20px}
+  footer a{margin:0 8px}
 </style>
 </head>
 <body>
@@ -33,35 +34,45 @@
     <div class="grid" id="programming-list"></div>
   </section>
 </main>
-<footer id="contact">
-  <!-- Replace the two links below with your own -->
-  <a href="mailto:you@example.com">Email me</a> · <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
-</footer>
+<footer id="contact"></footer>
 <script>
-// EDIT YOUR PROJECTS HERE
-// To add one, copy a whole { ... }, line and change the text between the quotes.
+const contacts = {
+  email: "Abdoul-Malick.Salifou@rockets.utoledo.edu",
+
+  linkedin: "https://www.linkedin.com/in/abdoul-malik-salifou-abdoulaye-018548336/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B6ZrO03uMRu20%2FViIR2782g%3D%3D",   
+
+  github: "https://github.com/a-malik06"      
+};
+
 const plc = [
   { title: "Traffic Intersection",
     text: "PLC control of a eight-light intersection.",
-    tools: "Siemens TIA Portal" },
+    tools: "Siemens TIA Portal",
+  pdf: "" },
+
   { title: "Vending Machine",
     text: "Ladder logic for a $0.35 vending coin changer with pushbutton coin inputs and Accept, Change and Reject lamps.",
-    tools: "Siemens TIA Portal, ladder logic" },
+    tools: "Siemens TIA Portal, ladder logic", 
+  pdf: ""},
   { title: "Hot Dog Counter",
     text: "A counting application, planned with an I/O table, sequence of operation and logic plan.",
-    tools: "Siemens TIA Portal, RSLogix 5000" },
+    tools: "Siemens TIA Portal, RSLogix 5000",
+  pdf: ""},
     { title: "Final Project",
     text: "Industrial pump control system.",
-    tools: "Siemens TIA Portal, Siemens HMI, RSLogix 5000" },
+    tools: "Siemens TIA Portal, Siemens HMI, RSLogix 5000", 
+    pdf: ""},
 ];
 
 const programming = [
     { title: "RGB LED Control",
     text: "A C program that drives a multicolor LED through three GPIO pins.",
-    tools: "C, Embedded Linux, libgpiod, Raspberry Pi" },
+    tools: "C, Embedded Linux, libgpiod, Raspberry Pi", 
+    pdf: ""},
   { title: "LED Blink",
     text: "GPIO control of an LED in C, built with a Makefile and checked with Valgrind.",
-    tools: "C, libgpiod, Raspberry Pi" },
+    tools: "C, libgpiod, Raspberry Pi",
+  pdf: ""},
 ];
 
 function show(id, list) {
@@ -73,8 +84,23 @@ function show(id, list) {
       if (cls) el.className = cls;
       card.append(el);
     }
+    if (p.pdf) {
+      const link = document.createElement("a");
+      link.href = encodeURI(p.pdf);
+      link.target = "_blank";
+      link.textContent = "View document (PDF)";
+      card.append(link);
+    }
     document.getElementById(id).append(card);
   }
+}
+const labels = { email: "Email me", linkedin: "LinkedIn", github: "GitHub" };
+for (const key in contacts) {
+  if (!contacts[key]) continue;
+  const link = document.createElement("a");
+  link.href = (key === "email" ? "mailto:" : "") + contacts[key];
+  link.textContent = labels[key];
+  document.getElementById("contact").append(link, " ");
 }
 show("plc-list", plc);
 show("programming-list", programming);
