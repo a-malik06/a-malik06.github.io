@@ -48,20 +48,25 @@ const plc = [
   { title: "Traffic Intersection",
     text: "PLC control of an eight-light intersection.",
     tools: "Siemens TIA Portal",
-  pdf: "Traffic-light-ladder-logic.pdf" },
+   report: "Traffic-light-report.pdf",
+  ladder: "Traffic-light-ladder-logic.pdf" },
 
   { title: "Vending Machine",
     text: "Ladder logic for a $0.35 vending coin changer with pushbutton coin inputs and Accept, Change and Reject lamps.",
     tools: "Siemens TIA Portal, ladder logic", 
-  pdf: ""},
+    report: "Traffic-light-report.pdf",
+  ladder: "Traffic-light-ladder-logic.pdf" },
+  
   { title: "Hot Dog Counter",
     text: "A counting application, planned with an I/O table, sequence of operation and logic plan.",
     tools: "Siemens TIA Portal, RSLogix 5000",
   pdf: ""},
+  
     { title: "Final Project",
     text: "Industrial pump control system.",
     tools: "Siemens TIA Portal, Siemens HMI, RSLogix 5000", 
-    pdf: ""},
+     report: "Traffic-light-report.pdf",
+  ladder: "Traffic-light-ladder-logic.pdf" },
 ];
 
 const programming = [
@@ -84,16 +89,14 @@ function show(id, list) {
       if (cls) el.className = cls;
       card.append(el);
     }
-    if (p.pdf) {
+       for (const [file, label] of [[p.report, "View report"], [p.ladder, "View ladder logic"], [p.pdf, "View document (PDF)"]]) {
+      if (!file) continue;
       const link = document.createElement("a");
-      link.href = encodeURI(p.pdf);
+      link.href = encodeURI(file);
       link.target = "_blank";
-      link.textContent = "View document (PDF)";
-      card.append(link);
+      link.textContent = label;
+      card.append(link, document.createElement("br"));
     }
-    document.getElementById(id).append(card);
-  }
-}
 const labels = { email: "Email me", linkedin: "LinkedIn", github: "GitHub" };
 for (const key in contacts) {
   if (!contacts[key]) continue;
