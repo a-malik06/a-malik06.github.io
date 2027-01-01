@@ -77,7 +77,6 @@ const programming = [
     tools: "C, libgpiod, Raspberry Pi", 
     pdf: "",
     video: "RGB.mov" },
-  
   { title: "LED Blink",
     text: "GPIO control of an LED in C, built with a Makefile.",
     tools: "C, libgpiod, Raspberry Pi",
@@ -103,7 +102,7 @@ function show(id, list) {
       card.append(link, document.createElement("br"));
     }
     if (p.video) {
-      if (/\.(mp4|webm)$/i.test(p.video)) {
+      if (/\.(mp4|webm|mov)$/i.test(p.video)) {
         const video = document.createElement("video");
         video.src = encodeURI(p.video);
         video.controls = true;
