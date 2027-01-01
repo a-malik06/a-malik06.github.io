@@ -53,18 +53,21 @@ const plc = [
 
   { title: "Vending Machine",
     text: "Ladder logic for a $0.35 vending coin changer with pushbutton coin inputs and Accept, Change and Reject lamps.",
-    tools: "Siemens TIA Portal, ladder logic", 
-   },
+    tools: "Siemens TIA Portal, ladder logic",
+    report: "",
+    ladder: "" },
   
   { title: "Hot Dog Counter",
     text: "A counting application, planned with an I/O table, sequence of operation and logic plan.",
     tools: "Siemens TIA Portal, RSLogix 5000",
-  pdf: ""},
+    report: "",
+    ladder: "" },
   
     { title: "Final Project",
     text: "Industrial pump control system.",
-    tools: "Siemens TIA Portal, Siemens HMI, RSLogix 5000", 
-      },
+    tools: "Siemens TIA Portal, Siemens HMI, RSLogix 5000",
+    report: "",
+    ladder: "" },
 ];
 
 const programming = [
@@ -95,6 +98,9 @@ function show(id, list) {
       link.textContent = label;
       card.append(link, document.createElement("br"));
     }
+    document.getElementById(id).append(card);
+  }
+}
 const labels = { email: "Email me", linkedin: "LinkedIn", github: "GitHub" };
 for (const key in contacts) {
   if (!contacts[key]) continue;
@@ -102,13 +108,7 @@ for (const key in contacts) {
   link.href = (key === "email" ? "mailto:" : "") + contacts[key];
   link.textContent = labels[key];
   document.getElementById("contact").append(link, " ");
-
-      card.append(link, document.createElement("br"));
-    }
-    document.getElementById(id).append(card);  
-  }                                            
-}                                               // add
-const labels = { email: "Email me", linkedin: "LinkedIn", github: "GitHub" };}
+}
 show("plc-list", plc);
 show("programming-list", programming);
 </script>
