@@ -104,7 +104,13 @@ for (const key in contacts) {
   link.href = (key === "email" ? "mailto:" : "") + contacts[key];
   link.textContent = labels[key];
   document.getElementById("contact").append(link, " ");
-}
+
+      card.append(link, document.createElement("br"));
+    }
+    document.getElementById(id).append(card);  
+  }                                            
+}                                               // add
+const labels = { email: "Email me", linkedin: "LinkedIn", github: "GitHub" };}
 show("plc-list", plc);
 show("programming-list", programming);
 </script>
