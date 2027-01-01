@@ -16,6 +16,7 @@
   .tools{font-size:.85rem;color:#52667a}
   footer{text-align:center;padding:30px 20px}
   footer a{margin:0 8px}
+  video{width:100%;border-radius:8px}
 </style>
 </head>
 <body>
@@ -74,11 +75,13 @@ const programming = [
     { title: "RGB LED Control",
     text: "A C program that drives a multicolor LED through three GPIO pins.",
     tools: "C, libgpiod, Raspberry Pi", 
-    pdf: ""},
+    pdf: "",
+    video: "" },
   { title: "LED Blink",
     text: "GPIO control of an LED in C, built with a Makefile.",
     tools: "C, libgpiod, Raspberry Pi",
-  pdf: ""},
+  pdf: "",
+    video: "" },
 ];
 
 function show(id, list) {
@@ -97,6 +100,21 @@ function show(id, list) {
       link.target = "_blank";
       link.textContent = label;
       card.append(link, document.createElement("br"));
+    }
+    if (p.video) {
+      if (/\.(mp4|webm)$/i.test(p.video)) {
+        const video = document.createElement("video");
+        video.src = encodeURI(p.video);
+        video.controls = true;
+        video.playsInline = true;
+        card.append(video);
+      } else {
+        const link = document.createElement("a");
+        link.href = p.video;
+        link.target = "_blank";
+        link.textContent = "Watch video";
+        card.append(link);
+      }
     }
     document.getElementById(id).append(card);
   }
